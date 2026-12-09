@@ -417,6 +417,36 @@ beyond this remain excluded (B11).
 **Why.** It is cheap, expected, and improves readability for long sessions, without
 adding any design surface beyond the standard theme.
 
+### A19. User-customisable interview prompt — Include (new)
+
+**Description.** The instructions that start and steer an interview are owned by the
+product, not by the harness. A bundled default prompt ships with the product. In the
+UI, the owner can view and edit it per workspace, with a user-level fallback, and use
+placeholders such as the topic and the opening statement. The owner sees the fully
+expanded prompt before starting an interview.
+
+**Recommendation.** Include. Specifically:
+
+- **Browser-started (ACP).** The backend sends the expanded prompt itself in
+  `session/prompt`, or as the session system prompt where the agent supports it. It
+  does not rely on the harness recognising `/grill-on-web` as a command.
+- **Harness-started (MCP).** The thin command/skill fetches the current prompt from the
+  service through the MCP bridge (for example an MCP prompt or a tool call), so both
+  start modes use the same customised text. Whether each harness can surface an MCP
+  prompt as a command must be validated (D29 order).
+- **Provenance.** The interview records the exact prompt text it started with, so a
+  reopen, fork (D16), or later reader can see what the agent was told.
+- **Scope of control.** The prompt changes instructions only. It does not grant tools
+  or change tool policy (D26), and editing it is an owner action, not a contributor
+  one.
+
+**Why.** ACP's command list is advisory, so a harness may not expand `/grill-on-web`,
+and command/skill discovery differs between harnesses (`01-product-and-scope.md`,
+`02-architecture-and-layout.md`). Owning the prompt removes that dependency, gives
+every harness the same instructions, and lets users tune the grilling style without
+editing harness configuration. It mirrors A8's bundled-default-plus-user-template
+pattern.
+
 ---
 
 ## Part B — Candidate exclusions
@@ -611,6 +641,7 @@ user-facing capability, and the current model is small enough to reason about di
 | A16 | Deferred branches awaiting input | Include (sharpening) | Defines existing "defer" action (doc 01, 03, 04) |
 | A17 | Interview metrics + harness-reported usage | Include (new) | Portable tier from ledger; usage labelled per harness (D29) |
 | A18 | Light/dark/system theme switch | Include (sharpening) | Standard theme (D07) |
+| A19 | User-customisable interview prompt | Include (new) | Product owns the prompt for ACP and MCP starts (D04–D06) |
 | B1 | General document/diff/PR review | Exclude (out of scope) | Beyond interview purpose (boundaries) |
 | B2 | Harness hook interception | Exclude (out of scope) | Conflicts with explicit-command start (D04, D05) |
 | B3 | Mobile apps / push relay | Exclude (out of scope) | Conflicts with no-relay boundary (D28) |
