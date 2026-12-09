@@ -77,6 +77,10 @@ Directory/module names, executable subcommands beyond the settled slash command,
 - Define safe action correlation and presentation validation/fallback.
 - Define the initial shared prompt/workflow and how native harness resource discovery is verified.
 - Finalize the dashboard slash-command extension without colliding with a normal interview topic.
+- In a browser-started (ACP) interview, how is the interview prompt delivered: as `session/prompt` text, as a session system prompt where supported, or both? ACP's available-command list is advisory, so `/grill-on-web` must not be relied on to expand (see A19 in document 09).
+- When an ACP-started turn has ended and a submitted answer is queued, the backend sends one `session/prompt` to resume. What does that prompt say, and how does it avoid duplicate or concurrent turns? There is no heartbeat (A12).
+- When a harness-started turn has ended, the backend cannot prompt the harness. How is the user told that queued answers need them to resume the harness?
+- How does the harness-started command fetch the customised prompt (an MCP prompt or a tool call), and does each harness support that route?
 
 ### Collaboration and sharing
 
